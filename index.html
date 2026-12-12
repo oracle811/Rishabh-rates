@@ -1,0 +1,807 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishabh Jewellers — Showroom Bullion Board</title>
+  <!-- Load Google Fonts: Cinzel, Cormorant Garamond, and Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       LUXURY SHOWROOM DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #09090b;
+      --bg-surface: rgba(20, 19, 23, 0.74);
+      --gold-champagne: #e8cfa0;
+      --gold-antique: #c5a059;
+      --gold-dim: rgba(197, 160, 89, 0.25);
+      --gold-glow: rgba(197, 160, 89, 0.08);
+      --silver-tone: #e2e6ee;
+      --silver-muted: #b8c0ce;
+      --silver-dim: rgba(212, 216, 224, 0.22);
+      --silver-glow: rgba(212, 216, 224, 0.06);
+      --text-ivory: #faf8f5;
+      --text-ash: #9a958c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 30% 0%, rgba(197, 160, 89, 0.13) 0%, transparent 50%),
+        radial-gradient(circle at 75% 0%, rgba(212, 216, 224, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(197, 160, 89, 0.06) 0%, transparent 50%);
+      color: var(--text-ivory);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.8vh 3.8vw;
+      transition: transform 2s ease-in-out;
+    }
+
+    /* =========================================================================
+       DOUBLE HAIRLINE GOLD OUTER SHOWROOM FRAME
+       ========================================================================= */
+    .frame-border {
+      position: fixed;
+      inset: 1.3vh 1.5vw;
+      border: 1px solid var(--gold-dim);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .frame-border::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(197, 160, 89, 0.11);
+    }
+
+    /* =========================================================================
+       HEADER: BRANDING & LIVE DATE/TIME
+       ========================================================================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0.2vh 0.8vw 1.8vh;
+      border-bottom: 1px solid var(--gold-dim);
+      position: relative;
+      gap: 1.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3vh;
+    }
+
+    .eyebrow {
+      font-size: clamp(0.7rem, 0.95vw, 1rem);
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+      font-weight: 500;
+    }
+
+    .brand-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.85rem, 3.5vw, 4rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff6e0 0%, var(--gold-champagne) 55%, var(--gold-antique) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+    }
+
+    .meta-group {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4vh;
+    }
+
+    #date {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 1.75vw, 1.95rem);
+      color: var(--gold-champagne);
+      letter-spacing: 0.03em;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+      color: var(--text-ash);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold-champagne);
+      box-shadow: 0 0 10px var(--gold-antique);
+      animation: breathe 3.5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* =========================================================================
+       TWO-COLUMN ARCHITECTURAL SHOWCASE GRID (GOLD LEFT | SILVER RIGHT)
+       ========================================================================= */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4vw;
+      padding: 2.2vh 0.8vw;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .metal-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vh;
+      min-height: 0;
+    }
+
+    /* Featured Top Benchmark Panel (24K Gold & Fine Silver) */
+    .benchmark-card {
+      flex: 1.25;
+      background: linear-gradient(160deg, rgba(28, 25, 22, 0.92) 0%, rgba(13, 13, 16, 0.96) 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 2.4vh 2.4vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: inset 0 0 50px var(--gold-glow);
+    }
+
+    .benchmark-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 2.4vw;
+      width: 56px;
+      height: 2px;
+      background: var(--gold-champagne);
+    }
+
+    .benchmark-card.silver {
+      background: linear-gradient(160deg, rgba(22, 24, 29, 0.92) 0%, rgba(13, 13, 16, 0.96) 100%);
+      border-color: var(--silver-dim);
+      box-shadow: inset 0 0 50px var(--silver-glow);
+    }
+
+    .benchmark-card.silver::after {
+      background: var(--silver-tone);
+    }
+
+    .benchmark-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .benchmark-top h2 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.5rem, 2.35vw, 2.7rem);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold-champagne);
+    }
+
+    .benchmark-card.silver .benchmark-top h2 {
+      color: var(--silver-tone);
+    }
+
+    .purity-tag {
+      font-size: clamp(0.75rem, 1vw, 1.1rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+    }
+
+    .benchmark-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-top: auto;
+    }
+
+    .benchmark-price {
+      font-size: clamp(2.6rem, 4.7vw, 5.5rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-ivory);
+      line-height: 1;
+    }
+
+    .benchmark-unit {
+      font-size: clamp(0.85rem, 1.2vw, 1.35rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+      font-weight: 500;
+      padding-bottom: 0.4vh;
+    }
+
+    .benchmark-card.silver .benchmark-unit {
+      color: var(--silver-muted);
+    }
+
+    /* Secondary Tier Rows (22K, 18K, Type 1 Silver, Type 2 Silver) */
+    .tier-row {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      border-radius: 6px;
+      padding: 1.8vh 2.4vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tier-row.silver {
+      border-color: rgba(212, 216, 224, 0.18);
+    }
+
+    .tier-meta h3 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.25rem, 1.9vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-champagne);
+    }
+
+    .tier-row.silver .tier-meta h3 {
+      color: var(--silver-tone);
+    }
+
+    .tier-meta p {
+      font-size: clamp(0.75rem, 1vw, 1.12rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      margin-top: 0.4vh;
+    }
+
+    .tier-value {
+      text-align: right;
+    }
+
+    .tier-price {
+      font-size: clamp(1.85rem, 3.1vw, 3.6rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-ivory);
+      line-height: 1.08;
+    }
+
+    .tier-unit {
+      font-size: clamp(0.72rem, 0.98vw, 1.08rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+      margin-top: 0.35vh;
+    }
+
+    .tier-row.silver .tier-unit {
+      color: var(--silver-muted);
+    }
+
+    .making-charge {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.1vw, 1.22rem);
+      color: var(--text-ash);
+      letter-spacing: 0.04em;
+      margin-top: 0.25vh;
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4vh 0.8vw 0.2vh;
+      border-top: 1px solid var(--gold-dim);
+      font-size: clamp(0.78rem, 1.05vw, 1.15rem);
+      color: var(--text-ash);
+      letter-spacing: 0.08em;
+      gap: 1rem;
+    }
+
+    .footer-brand-note {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(0.98rem, 1.35vw, 1.5rem);
+      color: var(--gold-champagne);
+      letter-spacing: 0.04em;
+    }
+
+    #sync-time {
+      color: var(--gold-champagne);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       DISCREET FLOATING PREVIEW RATE TESTER (COLLAPSIBLE)
+       ========================================================================= */
+    .tester-dock {
+      position: fixed;
+      bottom: 2.4vh;
+      right: 2.4vw;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .tester-toggle {
+      background: rgba(18, 17, 21, 0.92);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-champagne);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: all 0.25s ease;
+    }
+
+    .tester-toggle:hover {
+      border-color: var(--gold-champagne);
+      background: rgba(28, 26, 32, 0.98);
+    }
+
+    .tester-panel {
+      width: 285px;
+      background: rgba(15, 14, 18, 0.96);
+      border: 1px solid var(--gold-dim);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .tester-panel.open {
+      display: flex;
+    }
+
+    .tester-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.16);
+      padding-bottom: 0.5rem;
+    }
+
+    .tester-header span {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-champagne);
+      text-transform: uppercase;
+    }
+
+    .tester-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .tester-field label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+    }
+
+    .tester-field input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(197, 160, 89, 0.32);
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      color: var(--text-ivory);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      width: 100%;
+    }
+
+    .tester-field input:focus {
+      border-color: var(--gold-champagne);
+    }
+
+    .tester-hint {
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: var(--text-ash);
+    }
+
+    /* =========================================================================
+       RESPONSIVE ADAPTATIONS FOR SMALLER PREVIEW VIEWPORTS
+       ========================================================================= */
+    @media (max-width: 860px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 4vh 5vw 10vh;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .meta-group {
+        align-items: flex-start;
+        text-align: left;
+      }
+      main {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body id="board">
+
+  <!-- Decorative Double Hairline Showroom Frame -->
+  <div class="frame-border"></div>
+
+  <!-- Showroom Header -->
+  <header>
+    <div class="brand-group">
+      <span class="eyebrow">Certified Hallmarked Jewellery</span>
+      <h1 class="brand-title">Rishabh Jewellers</h1>
+    </div>
+    <div class="meta-group">
+      <div id="date">Loading date...</div>
+      <div class="time-row">
+        <span class="status-dot"></span>
+        <span>Today's Bullion Board</span>
+        <span>•</span>
+        <span id="clock">--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Two-Column Architectural Rate Showcase (Gold Left | Silver Right) -->
+  <main>
+    <!-- LEFT COLUMN: GOLD RATES -->
+    <section class="metal-column" aria-label="Gold Rates">
+      <!-- Featured 24K Gold -->
+      <div class="benchmark-card">
+        <div class="benchmark-top">
+          <h2>Gold 24K</h2>
+          <span class="purity-tag">999 Fine Purity</span>
+        </div>
+        <div class="benchmark-bottom">
+          <div class="benchmark-price" id="rate-24k">₹ 8,050</div>
+          <div class="benchmark-unit">Per 1 Gram</div>
+        </div>
+      </div>
+
+      <!-- 22K Gold -->
+      <div class="tier-row">
+        <div class="tier-meta">
+          <h3>Gold 22K</h3>
+          <p>916 BIS Hallmarked</p>
+        </div>
+        <div class="tier-value">
+          <div class="tier-price" id="rate-22k">₹ 7,379</div>
+          <div class="tier-unit">Per 1 Gram</div>
+          <div class="making-charge" id="mc-22k">Making Charges: 10% onwards</div>
+        </div>
+      </div>
+
+      <!-- 18K Gold -->
+      <div class="tier-row">
+        <div class="tier-meta">
+          <h3>Gold 18K</h3>
+          <p>750 Diamond &amp; Studded</p>
+        </div>
+        <div class="tier-value">
+          <div class="tier-price" id="rate-18k">₹ 6,038</div>
+          <div class="tier-unit">Per 1 Gram</div>
+          <div class="making-charge" id="mc-18k">Making Charges: 12% onwards</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: SILVER RATES -->
+    <section class="metal-column" aria-label="Silver Rates">
+      <!-- Featured Fine Silver -->
+      <div class="benchmark-card silver">
+        <div class="benchmark-top">
+          <h2>Fine Silver</h2>
+          <span class="purity-tag">999 Fine Purity</span>
+        </div>
+        <div class="benchmark-bottom">
+          <div class="benchmark-price" id="rate-silver">₹ 945</div>
+          <div class="benchmark-unit">Per 10 Grams</div>
+        </div>
+      </div>
+
+      <!-- Type 1 Silver (Calculated in backend without showing percentage) -->
+      <div class="tier-row silver">
+        <div class="tier-meta">
+          <h3>Type 1 Silver</h3>
+          <p>Silver Jewellery Standard</p>
+        </div>
+        <div class="tier-value">
+          <div class="tier-price" id="rate-silver-t1">₹ 851</div>
+          <div class="tier-unit">Per 10 Grams</div>
+        </div>
+      </div>
+
+      <!-- Type 2 Silver (Calculated in backend without showing percentage) -->
+      <div class="tier-row silver">
+        <div class="tier-meta">
+          <h3>Type 2 Silver</h3>
+          <p>Silver Articles &amp; Utensils</p>
+        </div>
+        <div class="tier-value">
+          <div class="tier-price" id="rate-silver-t2">₹ 756</div>
+          <div class="tier-unit">Per 10 Grams</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Showroom Footer -->
+  <footer>
+    <div class="footer-brand-note">100% HUID Hallmarked Jewellery • 3% GST Extra as Applicable</div>
+    <div>Updated <span id="sync-time">Live</span></div>
+  </footer>
+
+  <!-- Discreet Collapsible Preview Rate Tester -->
+  <div class="tester-dock" id="tester-dock">
+    <div class="tester-panel" id="tester-panel">
+      <div class="tester-header">
+        <span>Preview Rate Tester</span>
+      </div>
+      <div class="tester-field">
+        <label for="test-24k-input">24K Gold Rate (Per 1g)</label>
+        <input type="number" id="test-24k-input" value="8050" step="5" min="0" />
+      </div>
+      <div class="tester-field">
+        <label for="test-silver-input">Fine Silver Rate (Per 10g)</label>
+        <input type="number" id="test-silver-input" value="945" step="5" min="0" />
+      </div>
+      <p class="tester-hint">
+        22K, 18K, Type 1 Silver, and Type 2 Silver recalculate automatically.
+      </p>
+    </div>
+
+    <button class="tester-toggle" id="tester-toggle" type="button" aria-expanded="false">
+      <span>⚙ Test Rates</span>
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Paste your Published Google Sheet CSV URL below when hosting
+    // =========================================================================
+    const GOOGLE_SHEET_CSV_URL = "";
+    const REFRESH_INTERVAL_SECONDS = 30;
+
+    // Default benchmark rates used on initial load
+    const DEFAULT_24K_GOLD = 8050;
+    const DEFAULT_FINE_SILVER = 945;
+
+    // Update Live Clock & Editorial Date
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+      document.getElementById("date").textContent = now.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Format numbers cleanly in Indian Rupee notation (e.g., 8050 -> ₹ 8,050)
+    function formatINR(value) {
+      const num = Number(String(value).replace(/[^0-9.]/g, ""));
+      if (!num || isNaN(num)) return value;
+      return "₹ " + Math.round(num).toLocaleString("en-IN");
+    }
+
+    // Parse raw numeric input safely
+    function parseNumeric(raw) {
+      if (raw === undefined || raw === null || raw === "") return NaN;
+      return Number(String(raw).replace(/[^0-9.]/g, ""));
+    }
+
+    // Calculate and render all 6 Gold and Silver rates from base benchmarks
+    function renderAllRates({ rate24k, rate22kOverride, rate18kOverride, fineSilver }) {
+      const gold24 = parseNumeric(rate24k);
+      if (!isNaN(gold24) && gold24 > 0) {
+        const gold22 = !isNaN(parseNumeric(rate22kOverride)) && parseNumeric(rate22kOverride) > 0
+          ? parseNumeric(rate22kOverride)
+          : Math.round(gold24 * (22 / 24));
+        const gold18 = !isNaN(parseNumeric(rate18kOverride)) && parseNumeric(rate18kOverride) > 0
+          ? parseNumeric(rate18kOverride)
+          : Math.round(gold24 * (18 / 24));
+
+        document.getElementById("rate-24k").textContent = formatINR(gold24);
+        document.getElementById("rate-22k").textContent = formatINR(gold22);
+        document.getElementById("rate-18k").textContent = formatINR(gold18);
+      }
+
+      const silverFine = parseNumeric(fineSilver);
+      if (!isNaN(silverFine) && silverFine > 0) {
+        // Backend calculation for Type 1 (90%) and Type 2 (80%) Silver
+        const silverType1 = Math.round(silverFine * 0.90);
+        const silverType2 = Math.round(silverFine * 0.80);
+
+        document.getElementById("rate-silver").textContent = formatINR(silverFine);
+        document.getElementById("rate-silver-t1").textContent = formatINR(silverType1);
+        document.getElementById("rate-silver-t2").textContent = formatINR(silverType2);
+      }
+    }
+
+    // Initialize board on page load with default values
+    renderAllRates({
+      rate24k: DEFAULT_24K_GOLD,
+      fineSilver: DEFAULT_FINE_SILVER
+    });
+
+    // Fetch live rates from Published Google Sheet CSV
+    async function fetchRates() {
+      if (!GOOGLE_SHEET_CSV_URL) return;
+
+      try {
+        const url = GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const response = await fetch(url);
+        const csvText = await response.text();
+
+        const rows = csvText.trim().split("\n");
+        let parsed24k = null;
+        let parsed22k = null;
+        let parsed18k = null;
+        let parsedSilver = null;
+
+        rows.forEach(row => {
+          const [key, val] = row.split(",").map(s => s.trim().replace(/^"|"$/g, ""));
+          if (!key || !val) return;
+          const k = key.toLowerCase();
+
+          if (k === "22k_mc" || k === "22k making") {
+            document.getElementById("mc-22k").textContent = val;
+            return;
+          }
+          if (k === "18k_mc" || k === "18k making") {
+            document.getElementById("mc-18k").textContent = val;
+            return;
+          }
+
+          if (k.includes("24")) parsed24k = val;
+          if (k.includes("22")) parsed22k = val;
+          if (k.includes("18")) parsed18k = val;
+          if (k.includes("silver")) parsedSilver = val;
+        });
+
+        renderAllRates({
+          rate24k: parsed24k,
+          rate22kOverride: parsed22k,
+          rate18kOverride: parsed18k,
+          fineSilver: parsedSilver
+        });
+
+        const now = new Date().toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
+        document.getElementById("sync-time").textContent = "at " + now;
+      } catch (err) {
+        console.error("Rate sync error:", err);
+      }
+    }
+
+    if (GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSoUd0sjvftEVz2LugaOnTvlBnJ5NtaoBBXiwEu4MdCtDwwu5uDEYRC2WhfMWg34F4Y1dhBHdQMOsoh/pub?output=csv") {
+      fetchRates();
+      setInterval(fetchRates, REFRESH_INTERVAL_SECONDS * 1000);
+    }
+
+    // Discreet Preview Rate Tester Controls
+    const testerToggle = document.getElementById("tester-toggle");
+    const testerPanel = document.getElementById("tester-panel");
+    const input24k = document.getElementById("test-24k-input");
+    const inputSilver = document.getElementById("test-silver-input");
+
+    testerToggle.addEventListener("click", () => {
+      const isOpen = testerPanel.classList.toggle("open");
+      testerToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    input24k.addEventListener("input", () => {
+      renderAllRates({
+        rate24k: input24k.value,
+        fineSilver: inputSilver.value
+      });
+      document.getElementById("sync-time").textContent = "Preview";
+    });
+
+    inputSilver.addEventListener("input", () => {
+      renderAllRates({
+        rate24k: input24k.value,
+        fineSilver: inputSilver.value
+      });
+      document.getElementById("sync-time").textContent = "Preview";
+    });
+
+    // Subtle anti-burn-in pixel shift every 4 minutes for all-day Android TV protection
+    let shiftIndex = 0;
+    const shifts = [
+      "translate(0px, 0px)",
+      "translate(2px, 2px)",
+      "translate(-2px, 2px)",
+      "translate(-2px, -2px)"
+    ];
+    setInterval(() => {
+      shiftIndex = (shiftIndex + 1) % shifts.length;
+      document.getElementById("board").style.transform = shifts[shiftIndex];
+    }, 240000);
+  </script>
+</body>
+</html>
+```
