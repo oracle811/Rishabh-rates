@@ -632,7 +632,7 @@
     // =========================================================================
     // CONFIGURATION: Paste your Published Google Sheet CSV URL below when hosting
     // =========================================================================
-    const GOOGLE_SHEET_CSV_URL = "";
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSoUd0sjvftEVz2LugaOnTvlBnJ5NtaoBBXiwEu4MdCtDwwu5uDEYRC2WhfMWg34F4Y1dhBHdQMOsoh/pub?output=csv";
     const REFRESH_INTERVAL_SECONDS = 30;
 
     // Default benchmark rates used on initial load
@@ -757,7 +757,7 @@
       }
     }
 
-    if (GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSoUd0sjvftEVz2LugaOnTvlBnJ5NtaoBBXiwEu4MdCtDwwu5uDEYRC2WhfMWg34F4Y1dhBHdQMOsoh/pub?output=csv") {
+    if (GOOGLE_SHEET_CSV_URL) {
       fetchRates();
       setInterval(fetchRates, REFRESH_INTERVAL_SECONDS * 1000);
     }
